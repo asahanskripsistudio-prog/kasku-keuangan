@@ -100,11 +100,18 @@
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--bg-canvas);
-      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
-      background-size: 20px 20px;
       color: var(--text-primary);
       overflow-x: hidden;
       transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    @media (max-width: 1023px) {
+      body { padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+    }
+    .mobile-bottom-nav {
+      background-color: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-hairline);
+      padding-bottom: env(safe-area-inset-bottom, 6px);
     }
 
     .font-mono-num {
@@ -309,7 +316,7 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Toast Stack -->
-  <div id="toast-container" class="fixed top-4 right-4 z-[80] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-4 z-[80] flex flex-col items-center sm:items-end gap-2 max-w-xs w-full pointer-events-none px-4 sm:px-0"></div>
 
   <!-- Top Navigation Header -->
   <header class="studio-header sticky top-0 z-40 no-print">
@@ -384,15 +391,7 @@
       </div>
     </div>
 
-    <!-- Mobile Horizontal Tabs -->
-    <div class="lg:hidden border-t px-3 py-2 flex items-center gap-1.5 overflow-x-auto" style="border-color: var(--border-hairline);" id="mobile-nav">
-      <button data-tab="dashboard" class="mob-nav-btn tactile-btn px-3 py-1.5 rounded-lg text-xs font-bold shrink-0">Ringkasan</button>
-      <button data-tab="transaksi" class="mob-nav-btn tactile-btn px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0">Transaksi</button>
-      <button data-tab="target" class="mob-nav-btn tactile-btn px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0">Target</button>
-      <button data-tab="utang" class="mob-nav-btn tactile-btn px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0">Cicilan</button>
-      <button data-tab="antiboros" class="mob-nav-btn tactile-btn px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0">Anti-Boros</button>
-      <button data-tab="laporan" class="mob-nav-btn tactile-btn px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0">Laporan</button>
-    </div>
+
   </header>
 
   <!-- Main Workspace -->
@@ -422,7 +421,7 @@
     <section id="view-dashboard" class="space-y-6">
 
       <!-- First-Time User Onboarding Strip -->
-      <div id="onboarding-banner" class="hidden studio-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4" style="border-left: 4px solid var(--accent);">
+      <div id="onboarding-banner" class="hidden studio-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4" style="background: var(--bg-surface);">
         <div class="space-y-1 max-w-xl">
           <div class="flex items-center gap-2">
             <span class="text-[11px] font-bold px-2 py-0.5 rounded-md" style="background: var(--accent-soft); color: var(--accent);">Baru di KasKu?</span>
@@ -457,7 +456,7 @@
                 <span id="kiko-mood-tag">Kiko · Santai</span>
               </div>
               <div class="absolute bottom-2 right-2.5 text-[10px] font-mono-num px-2 py-0.5 rounded-md opacity-80 group-hover:opacity-100 transition" style="background: rgba(255,255,255,0.86); color: #141c17;">
-                Klik Kiko ✨
+                Ketuk Kiko
               </div>
             </div>
           </div>
@@ -475,7 +474,7 @@
                   "Ngopi dulu, yuk! Catat arus kas hari ini biar dompet tetap tenang."
                 </h2>
                 <p id="kiko-subnote" class="text-xs leading-relaxed" style="color: var(--text-secondary);">
-                  Gerakkan kursor atau klik Kiko di sebelah kiri—ekspresi dan meja kerjanya ikut berubah mengikuti kondisi keuanganmu.
+                  Ketuk Kiko untuk menyapa. Ekspresi dan suasana ruang kerjanya ikut berubah mengikuti kondisi keuanganmu.
                 </p>
               </div>
 
@@ -616,9 +615,9 @@
           <div class="flex items-center justify-between mb-4">
             <div>
               <h3 class="font-bold text-sm">Peta Belanja 28 Hari Terakhir</h3>
-              <p class="text-xs" style="color: var(--text-muted);">Arahkan kursor ke kotak tanggal untuk melihat total keluar</p>
+              <p class="text-xs" style="color: var(--text-muted);">Ketuk atau sorot tanggal untuk melihat total pengeluaran harian</p>
             </div>
-            <span id="heatmap-hover-label" class="text-xs font-mono-num font-bold" style="color: var(--accent);">Hover kotak</span>
+            <span id="heatmap-hover-label" class="text-xs font-mono-num font-bold" style="color: var(--accent);">Pilih tanggal</span>
           </div>
           <div id="spending-heatmap" class="grid grid-cols-7 gap-2"></div>
         </div>
@@ -824,6 +823,37 @@
       </div>
     </section>
   </main>
+
+
+  <!-- Native Mobile Bottom Tab Bar -->
+  <nav id="mobile-nav" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 mobile-bottom-nav no-print">
+    <div class="grid grid-cols-6 max-w-lg mx-auto px-1 pt-1.5 pb-1">
+      <button data-tab="dashboard" class="mob-nav-btn tactile-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-semibold">
+        <i data-lucide="layout-grid" class="w-4 h-4"></i>
+        <span>Ringkas</span>
+      </button>
+      <button data-tab="transaksi" class="mob-nav-btn tactile-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-semibold">
+        <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+        <span>Catatan</span>
+      </button>
+      <button data-tab="target" class="mob-nav-btn tactile-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-semibold">
+        <i data-lucide="target" class="w-4 h-4"></i>
+        <span>Target</span>
+      </button>
+      <button data-tab="utang" class="mob-nav-btn tactile-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-semibold">
+        <i data-lucide="receipt" class="w-4 h-4"></i>
+        <span>Cicilan</span>
+      </button>
+      <button data-tab="antiboros" class="mob-nav-btn tactile-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-semibold">
+        <i data-lucide="shield-alert" class="w-4 h-4"></i>
+        <span>Rem</span>
+      </button>
+      <button data-tab="laporan" class="mob-nav-btn tactile-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-semibold">
+        <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+        <span>Laporan</span>
+      </button>
+    </div>
+  </nav>
 
   <!-- ===================== COMMAND PALETTE (CTRL+K) ===================== -->
   <div id="modal-cmd" class="hidden fixed inset-0 z-50 modal-backdrop flex items-start justify-center pt-20 px-4">
@@ -1299,7 +1329,7 @@
     const SB_CONFIG_KEY = 'kasku_supabase_cfg_v1';
     // Isi Project URL & Anon Key Supabase di sini agar langsung aktif untuk semua user publik:
     const DEFAULT_SUPABASE_URL = 'https://ftfuawrihweprzmjgpgk.supabase.co';
-    const DEFAULT_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ0ZnVhd3JpaHdlcHJ6bWpncGdrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxOTEwMzIsImV4cCI6MjExMzc2NzAzMn0.o0jxZzCtonGukwBf4y_rF-GijfQ8CMpl-lAmmXPpa4E';
+    const DEFAULT_SUPABASE_ANON_KEY = '';
 
     const SUPABASE_SETUP_SQL = `-- Jalankan sekali di Supabase > SQL Editor
 create table if not exists public.kasku_user_data (
@@ -1552,10 +1582,11 @@ create policy "User hanya bisa akses datanya sendiri"
     function showToast(msg, tone = 'info') {
       const container = document.getElementById('toast-container');
       const el = document.createElement('div');
-      const borderCol = tone === 'good' ? 'var(--good)' : tone === 'danger' ? 'var(--danger)' : 'var(--accent)';
-      el.className = 'pointer-events-auto studio-card px-4 py-3 text-xs font-semibold flex items-center gap-2.5';
-      el.style.borderLeft = `4px solid ${borderCol}`;
-      el.innerHTML = `<span class="flex-1">${escapeHtml(msg)}</span>`;
+      const dotCol = tone === 'good' ? 'var(--good)' : tone === 'danger' ? 'var(--danger)' : 'var(--accent)';
+      el.className = 'pointer-events-auto px-4 py-2.5 rounded-full text-xs font-semibold flex items-center gap-2.5 shadow-lg border';
+      el.style.background = 'var(--bg-surface)';
+      el.style.borderColor = 'var(--border-hairline)';
+      el.innerHTML = `<span class="w-2 h-2 rounded-full shrink-0" style="background: ${dotCol};"></span><span class="flex-1">${escapeHtml(msg)}</span>`;
       container.appendChild(el);
       animEl(el, [
         { transform: 'translateX(36px)', opacity: 0 },
@@ -2007,7 +2038,7 @@ create policy "User hanya bisa akses datanya sendiri"
         mTag.textContent = 'Kiko · Rem Bocor!';
         document.getElementById('kiko-dialogue').textContent = `"Waduh! Pengeluaran sudah lewat batas ${formatRp(state.totalBudget)}. Saatnya ngerem jajan dulu!"`;
         banner.className = 'studio-card p-4 flex flex-wrap items-center justify-between gap-3';
-        banner.style.borderLeft = '4px solid var(--danger)';
+        banner.style.background = 'var(--danger-soft)';
         banner.innerHTML = `
           <div class="flex items-center gap-3">
             <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0" style="color: var(--danger);"></i>
@@ -2525,8 +2556,8 @@ create policy "User hanya bisa akses datanya sendiri"
       });
       document.querySelectorAll('#mobile-nav .mob-nav-btn').forEach(btn => {
         const isA = btn.dataset.tab === tabName;
-        btn.style.background = isA ? 'var(--accent)' : 'var(--bg-elevated)';
-        btn.style.color = isA ? 'var(--accent-ink)' : 'var(--text-secondary)';
+        btn.style.background = isA ? 'var(--accent-soft)' : 'transparent';
+        btn.style.color = isA ? 'var(--accent)' : 'var(--text-muted)';
       });
       moveNavPill(tabName, true);
       const activeSec = document.getElementById(`view-${tabName}`);
@@ -2850,13 +2881,15 @@ create policy "User hanya bisa akses datanya sendiri"
       }
     });
 
-    // Heatmap hover
-    document.addEventListener('mouseover', e => {
+    // Heatmap hover & mobile tap
+    function showHeatmapCell(e) {
       const cell = e.target.closest('.hm-cell');
       if (cell) {
         document.getElementById('heatmap-hover-label').textContent = `${cell.dataset.hmDate} · ${formatRp(cell.dataset.hmVal)}`;
       }
-    });
+    }
+    document.addEventListener('mouseover', showHeatmapCell);
+    document.addEventListener('click', showHeatmapCell);
 
     // Cursor tracking for Kiko eyes
     window.addEventListener('mousemove', e => {
