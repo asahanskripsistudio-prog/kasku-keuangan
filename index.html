@@ -146,6 +146,98 @@
     .anim-stagger { animation: popInCard 0.42s cubic-bezier(0.34, 1.4, 0.64, 1) both; }
     .float-logo { animation: gentleFloat 3.6s ease-in-out infinite; }
     .quick-sticker-tile:hover .cat-sticker { animation: stickerWiggle 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    /* 3D Glossy Physical Wallet Cards (Anti-Flat, Anti-AI!) */
+    .wallet-phys-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.25s ease;
+      box-shadow: 0 10px 24px -12px rgba(20, 20, 35, 0.28), 0 4px 0 rgba(0, 0, 0, 0.10);
+    }
+    .wallet-phys-card:hover {
+      transform: translateY(-4px) rotate(-0.6deg);
+      box-shadow: 0 16px 32px -12px rgba(20, 20, 35, 0.34), 0 6px 0 rgba(0, 0, 0, 0.12);
+    }
+    .wallet-phys-card::after {
+      content: '';
+      position: absolute;
+      inset: -40% -80%;
+      background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.22) 50%, transparent 65%);
+      transform: translateX(-60%);
+      transition: transform 0.8s ease;
+      pointer-events: none;
+    }
+    .wallet-phys-card:hover::after { transform: translateX(60%); }
+
+    /* Animated Liquid Celengan Jar for Goals */
+    @keyframes liquidWave {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .celengan-jar {
+      position: relative;
+      width: 68px;
+      height: 76px;
+      border-radius: 18px 18px 22px 22px;
+      border: 2.5px solid var(--border-strong);
+      background: var(--bg-elevated);
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: inset 0 4px 10px rgba(0,0,0,0.06);
+    }
+    .celengan-liquid {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      transition: height 0.8s cubic-bezier(0.34, 1.4, 0.64, 1);
+      background: linear-gradient(180deg, var(--accent) 0%, var(--good) 100%);
+      opacity: 0.9;
+    }
+    .celengan-wave {
+      position: absolute;
+      top: -8px;
+      left: 0;
+      width: 200%;
+      height: 14px;
+      background: radial-gradient(circle at 12px 10px, transparent 10px, var(--accent) 11px);
+      background-size: 24px 14px;
+      animation: liquidWave 2.6s linear infinite;
+    }
+
+    /* Interactive Wrapped Story Card */
+    @keyframes wrappedGlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .wrapped-card {
+      background: linear-gradient(125deg, #e76f8e, #f59e0b, #ec4899, #8b5cf6);
+      background-size: 260% 260%;
+      animation: wrappedGlow 9s ease infinite;
+      color: #ffffff;
+      border-radius: 26px;
+      box-shadow: 0 14px 32px -12px rgba(231, 111, 142, 0.45);
+    }
+    html[data-mode="cowo"] .wrapped-card {
+      background: linear-gradient(125deg, #0f172a, #0d9488, #1d4ed8, #1e293b);
+      background-size: 260% 260%;
+      box-shadow: 0 14px 32px -12px rgba(13, 148, 136, 0.38);
+    }
+
+    /* Emoji Burst Particle */
+    @keyframes emojiPop {
+      0% { opacity: 0; transform: translate(-50%, 0) scale(0.5) rotate(-10deg); }
+      25% { opacity: 1; transform: translate(-50%, -22px) scale(1.25) rotate(8deg); }
+      100% { opacity: 0; transform: translate(-50%, -68px) scale(0.9) rotate(-6deg); }
+    }
+    .kiko-emoji-fx {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      font-size: 1.5rem;
+      pointer-events: none;
+      z-index: 20;
+      animation: emojiPop 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
     .money-float-fx {
       position: fixed;
       left: 50%;
@@ -424,9 +516,9 @@
           <button id="btn-mode-cowo" class="tactile-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap">Cowo</button>
         </div>
 
-        <button id="btn-open-cloud" class="tactile-btn header-pill-btn px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 whitespace-nowrap" title="Akun &amp; Sinkron Cloud">
-          <span id="cloud-dot" class="w-2 h-2 rounded-full bg-white/60"></span>
-          <span id="cloud-btn-label" class="hidden sm:inline">Masuk</span>
+        <button id="btn-open-cloud" class="tactile-btn header-pill-btn px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold flex items-center gap-1.5 whitespace-nowrap" title="Akun &amp; Sinkron Cloud">
+          <span id="cloud-dot" class="w-2 h-2 rounded-full bg-white/60 shrink-0"></span>
+          <span id="cloud-btn-label">Masuk</span>
         </button>
 
         <button id="btn-header-reset" class="tactile-btn header-pill-btn w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center" title="Reset/Kosongkan Data">
@@ -500,6 +592,11 @@
               <div class="absolute bottom-2 right-2.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full" style="background: rgba(255,255,255,0.88); color: #1c2430;">
                 Ketuk Kiko
               </div>
+            </div>
+            <div class="flex items-center justify-center gap-2 mt-2.5 w-full max-w-[350px]">
+              <button type="button" id="btn-kiko-coffee" class="tactile-btn btn-ghost flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold">☕ Kopi</button>
+              <button type="button" id="btn-kiko-coin" class="tactile-btn btn-ghost flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold">🪙 Koin</button>
+              <button type="button" id="btn-kiko-vibe" class="tactile-btn btn-ghost flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold">🎧 Vibe</button>
             </div>
           </div>
 
@@ -667,6 +764,9 @@
 
     <!-- ===================== VIEW: CATATAN / TRANSAKSI ===================== -->
     <section id="view-transaksi" class="hidden space-y-4">
+      <!-- Live Interactive Cashflow Tug-of-War Bar -->
+      <div id="tx-pulse-widget" class="app-card p-4 space-y-2.5"></div>
+
       <div class="app-card p-4 flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-xs font-bold" style="color: var(--text-muted);">Catat Cepat:</span>
@@ -791,6 +891,20 @@
 
     <!-- ===================== VIEW: LAPORAN ===================== -->
     <section id="view-laporan" class="hidden space-y-4">
+      <!-- Dedicated Account & Security Card -->
+      <div class="app-card p-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0 space-y-0.5">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider" style="color: var(--text-muted);">Akun &amp; Sinkronisasi Cloud</p>
+          <p id="laporan-account-status" class="text-sm font-extrabold truncate">Belum masuk akun</p>
+          <p id="laporan-account-sub" class="text-[11px]" style="color: var(--text-muted);">Data saat ini hanya tersimpan di perangkat ini</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button id="btn-laporan-login" class="tactile-btn btn-primary px-4 py-2 rounded-xl text-xs">Masuk/Daftar</button>
+          <button id="btn-laporan-sync" class="hidden tactile-btn btn-ghost px-3.5 py-2 rounded-xl text-xs font-bold">Tarik/Sinkron</button>
+          <button id="btn-laporan-logout" class="hidden tactile-btn px-3.5 py-2 rounded-xl text-xs font-bold" style="background: var(--danger-soft); color: var(--danger);">Keluar Akun</button>
+        </div>
+      </div>
+
       <div class="app-card p-5 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 class="text-lg font-extrabold tracking-tight">Laporan &amp; Cadangan Data</h2>
@@ -808,6 +922,9 @@
           </button>
         </div>
       </div>
+
+      <!-- Interactive KasKu Wrapped Gen Z Persona Card -->
+      <div id="report-wrapped-card" class="wrapped-card p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4"></div>
 
       <div id="report-summary-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5"></div>
 
@@ -1304,13 +1421,14 @@
           <button type="submit" id="btn-cloud-submit" class="tactile-btn btn-primary w-full py-2.5 rounded-xl text-xs">Masuk</button>
         </form>
 
-        <button type="button" data-close-modal="modal-cloud" class="w-full text-center text-[11px] font-semibold py-1" style="color: var(--text-muted);">
-          Lanjut pakai tanpa akun (tersimpan di HP ini)
-        </button>
+        <div class="flex items-center justify-between gap-2 pt-0.5">
+          <button id="btn-forgot-password" type="button" class="text-[11px] font-bold py-1" style="color: var(--accent);">Lupa password?</button>
+          <button type="button" data-close-modal="modal-cloud" class="text-[11px] font-semibold py-1" style="color: var(--text-muted);">Pakai tanpa akun</button>
+        </div>
       </div>
 
       <!-- Collapsed Developer Settings (Hidden from normal users!) -->
-      <details class="pt-2 border-t text-xs" style="border-color: var(--border-hairline);">
+      <details id="sb-owner-settings" class="pt-2 border-t text-xs" style="border-color: var(--border-hairline);">
         <summary class="cursor-pointer font-semibold select-none py-1" style="color: var(--text-muted);">Pengaturan Server (Khusus Pemilik)</summary>
         <div class="space-y-2 pt-2">
           <input id="sb-url-input" type="url" placeholder="https://xxxx.supabase.co" class="app-input w-full px-3 py-2 text-[11px] font-mono-num" />
@@ -1365,9 +1483,10 @@
 
   <script>
     const STORAGE_KEY = 'kasku_app_state_v1';
+    const STORAGE_OWNER_KEY = 'kasku_owner_uid_v1';
     const SB_CONFIG_KEY = 'kasku_supabase_cfg_v1';
     const DEFAULT_SUPABASE_URL = 'https://ftfuawrihweprzmjgpgk.supabase.co';
-    const DEFAULT_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ0ZnVhd3JpaHdlcHJ6bWpncGdrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxOTEwMzIsImV4cCI6MjExMzc2NzAzMn0.o0jxZzCtonGukwBf4y_rF-GijfQ8CMpl-lAmmXPpa4E';
+    const DEFAULT_SUPABASE_ANON_KEY = '';
 
     const SUPABASE_SETUP_SQL = `create table if not exists public.kasku_user_data (
   user_id uuid primary key references auth.users(id) on delete cascade,
@@ -1557,6 +1676,7 @@ notify pgrst, 'reload schema';`;
 
     let cloudPushTimer = null;
     function saveState(skipCloud = false) {
+      if (!skipCloud) state.updatedAt = new Date().toISOString();
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       if (!skipCloud && sbClient && sbUser) {
         clearTimeout(cloudPushTimer);
@@ -1913,25 +2033,38 @@ notify pgrst, 'reload schema';`;
         });
       }
 
-      // Multi-Wallet Cards with Tinted Surfaces & Sticker Icons
-      const walletBgMap = { 'Bank': 'var(--wallet-bank-bg)', 'E-Wallet': 'var(--wallet-ewallet-bg)', 'Tunai': 'var(--wallet-tunai-bg)' };
-      document.getElementById('wallet-cards-grid').innerHTML = WALLETS.map(w => `
-        <div class="app-card interactive-card p-4 flex flex-col justify-between gap-3" style="background: ${walletBgMap[w.id] || 'var(--bg-surface)'};">
-          <div class="flex items-start justify-between">
-            <div class="flex items-center gap-2.5">
-              <span class="cat-sticker" style="background: ${w.bg};">${w.svg}</span>
-              <div>
-                <p class="text-xs font-extrabold">${w.label}</p>
-                <p class="text-[11px]" style="color: var(--text-muted);">${w.sub}</p>
-              </div>
+      // 3D Physical Glossy Wallet Cards (Debit Bank, QRIS Tap, Stitched Cash)
+      const isCowo = state.mode === 'cowo';
+      const physStyles = {
+        'Bank': isCowo
+          ? 'background: linear-gradient(135deg, #1e293b 0%, #334155 55%, #0f172a 100%); color: #f8fafc;'
+          : 'background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #a855f7 100%); color: #ffffff;',
+        'E-Wallet': isCowo
+          ? 'background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #115e59 100%); color: #f0fdfa;'
+          : 'background: linear-gradient(135deg, #ec4899 0%, #f43f5e 55%, #fb7185 100%); color: #ffffff;',
+        'Tunai': isCowo
+          ? 'background: linear-gradient(135deg, #3f4e45 0%, #2c3831 100%); color: #f4f7f5;'
+          : 'background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff;'
+      };
+      const chipHtml = {
+        'Bank': '<div class="w-8 h-6 rounded-md border border-amber-200/70 bg-gradient-to-br from-amber-200 via-yellow-300 to-amber-400 shadow-inner flex items-center justify-center opacity-95"><div class="w-4 h-3 border border-amber-700/40 rounded-sm"></div></div>',
+        'E-Wallet': '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-white/20 backdrop-blur-sm tracking-wider">QRIS TAP</span>',
+        'Tunai': '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-white/20 backdrop-blur-sm tracking-wider">CASH</span>'
+      };
+      document.getElementById('wallet-cards-grid').innerHTML = WALLETS.map((w, idx) => `
+        <div class="wallet-phys-card anim-stagger p-4 sm:p-5 flex flex-col justify-between gap-3.5" style="${physStyles[w.id]}; animation-delay: ${idx * 65}ms;">
+          <div class="flex items-start justify-between gap-2 relative z-10">
+            <div>
+              <p class="text-xs font-extrabold tracking-wide opacity-95">${w.label}</p>
+              <p class="text-[11px] opacity-75">${w.sub}</p>
             </div>
-            <span class="font-mono-num text-[10px] font-bold px-2 py-0.5 rounded-lg" style="background: var(--bg-elevated); color: var(--text-muted);">${w.badge}</span>
+            ${chipHtml[w.id]}
           </div>
-          <p class="text-xl font-extrabold font-mono-num tracking-tight">${formatRp(sum.balances[w.id] || 0)}</p>
-          <div class="flex items-center gap-1.5 pt-2 border-t" style="border-color: var(--border-hairline);">
-            <button data-wallet-add="income|${w.id}" class="tactile-btn flex-1 py-1.5 rounded-xl text-[11px] font-bold" style="background: var(--good-soft); color: var(--good);">+ Masuk</button>
-            <button data-wallet-add="expense|${w.id}" class="tactile-btn flex-1 py-1.5 rounded-xl text-[11px] font-bold" style="background: var(--danger-soft); color: var(--danger);">- Keluar</button>
-            <button data-wallet-tf="${w.id}" class="tactile-btn btn-ghost px-2.5 py-1.5 rounded-xl text-[11px] font-bold" title="Transfer">⇄</button>
+          <p class="text-xl sm:text-2xl font-extrabold font-mono-num tracking-tight relative z-10">${formatRp(sum.balances[w.id] || 0)}</p>
+          <div class="flex items-center gap-1.5 pt-2.5 border-t border-white/20 relative z-10">
+            <button data-wallet-add="income|${w.id}" class="tactile-btn flex-1 py-1.5 rounded-xl text-[11px] font-extrabold bg-white/20 hover:bg-white/30 text-white backdrop-blur-sm">+ Masuk</button>
+            <button data-wallet-add="expense|${w.id}" class="tactile-btn flex-1 py-1.5 rounded-xl text-[11px] font-extrabold bg-black/20 hover:bg-black/30 text-white backdrop-blur-sm">- Keluar</button>
+            <button data-wallet-tf="${w.id}" class="tactile-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-white/15 hover:bg-white/25 text-white" title="Pindah saldo">⇄</button>
           </div>
         </div>
       `).join('');
@@ -2064,6 +2197,28 @@ notify pgrst, 'reload schema';`;
         .filter(t => (fType === 'all' || t.type === fType) && (fCat === 'all' || t.category === fCat) && (fWal === 'all' || t.wallet === fWal) && (!q || t.note.toLowerCase().includes(q) || t.category.toLowerCase().includes(q)))
         .sort((a, b) => b.date.localeCompare(a.date));
 
+      const pulseEl = document.getElementById('tx-pulse-widget');
+      if (pulseEl) {
+        let pIn = 0, pOut = 0;
+        list.forEach(t => { if (t.type === 'income') pIn += t.amount; else pOut += t.amount; });
+        const pTot = pIn + pOut;
+        const inPct = pTot > 0 ? Math.round((pIn / pTot) * 100) : 50;
+        const vibe = pTot === 0 ? 'Belum ada gerak ✨' : (pIn >= pOut ? 'Dominan Cuan 🚀' : 'Awas Boros 🔥');
+        pulseEl.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold">Pulse Arus Kas (${list.length} catatan)</span>
+            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent);">${vibe}</span>
+          </div>
+          <div class="h-3 rounded-full overflow-hidden flex" style="background: var(--bg-subtle);">
+            <div class="h-full transition-all duration-700" style="width:${inPct}%; background: var(--good);"></div>
+            <div class="h-full transition-all duration-700" style="width:${100-inPct}%; background: var(--danger);"></div>
+          </div>
+          <div class="flex justify-between text-[11px] font-mono-num font-bold">
+            <span style="color: var(--good);">Masuk ${formatRp(pIn)} (${inPct}%)</span>
+            <span style="color: var(--danger);">Keluar ${formatRp(pOut)} (${100-inPct}%)</span>
+          </div>`;
+      }
+
       const box = document.getElementById('tx-list-container');
       if (!list.length) {
         box.innerHTML = `<p class="py-10 text-center text-xs" style="color: var(--text-muted);">Belum ada catatan yang cocok.</p>`;
@@ -2098,9 +2253,18 @@ notify pgrst, 'reload schema';`;
             const pct = Math.min(100, Math.round((g.saved / Math.max(1, g.target)) * 100));
             return `
               <div class="app-card interactive-card p-5 flex flex-col justify-between gap-3.5">
-                <div class="flex justify-between items-start gap-2">
-                  <div><h3 class="font-extrabold text-sm">${escapeHtml(g.name)}</h3><p class="text-[11px] mt-0.5" style="color: var(--text-muted);">Target: ${g.deadline}</p></div>
-                  <span class="font-mono-num text-xs font-extrabold px-2.5 py-1 rounded-xl" style="background: ${pct>=100?'var(--good-soft)':'var(--accent-soft)'}; color: ${pct>=100?'var(--good)':'var(--accent)'};">${pct}%</span>
+                <div class="flex items-center gap-3.5">
+                  <div class="celengan-jar" title="${pct}% terkumpul">
+                    <div class="celengan-liquid" style="height: ${Math.max(8, pct)}%;">
+                      <div class="celengan-wave"></div>
+                    </div>
+                    <div class="absolute inset-0 flex items-center justify-center z-10 font-mono-num text-xs font-extrabold" style="color: ${pct >= 52 ? '#ffffff' : 'var(--text-primary)'}; text-shadow: ${pct >= 52 ? '0 1px 3px rgba(0,0,0,0.35)' : 'none'};">${pct}%</div>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <h3 class="font-extrabold text-sm truncate">${escapeHtml(g.name)}</h3>
+                    <p class="text-[11px] mt-0.5" style="color: var(--text-muted);">Target: ${g.deadline}</p>
+                    <span class="inline-block mt-1.5 text-[10px] font-extrabold px-2 py-0.5 rounded-lg" style="background: ${pct>=100?'var(--good-soft)':'var(--accent-soft)'}; color: ${pct>=100?'var(--good)':'var(--accent)'};">${pct>=100 ? '🎉 Tercapai!' : 'Lagi ngumpulin ✨'}</span>
+                  </div>
                 </div>
                 <div class="space-y-1.5">
                   <div class="h-2.5 rounded-full overflow-hidden" style="background: var(--bg-subtle);"><div class="progress-bar-fill h-full rounded-full" style="width:${pct}%; background:${pct>=100?'var(--good)':'var(--accent)'};"></div></div>
@@ -2265,7 +2429,51 @@ notify pgrst, 'reload schema';`;
       document.getElementById('input-total-budget').value = state.totalBudget || '';
       const pct = state.totalBudget > 0 ? Math.round((sum.expense / state.totalBudget) * 100) : 0;
       const col = pct > 100 ? 'var(--danger)' : pct >= 80 ? 'var(--warn)' : 'var(--good)';
-      document.getElementById('total-budget-status').innerHTML = `<div class="space-y-2"><div class="flex justify-between text-xs font-mono-num"><span>Terpakai <strong>${formatRp(sum.expense)}</strong></span><span style="color:${col}; font-weight:800;">${pct}%</span></div><div class="h-3 rounded-full overflow-hidden" style="background: var(--bg-subtle);"><div class="progress-bar-fill h-full rounded-full" style="width:${Math.min(100,pct)}%; background:${col};"></div></div></div>`;
+      const deg = -90 + (Math.min(120, pct) / 120) * 180;
+      const statusText = pct > 100 ? '🚨 Rem Blong! Sudah lewat batas' : (pct >= 80 ? '⚠️ Mulai Panas, tahan jajan dulu' : '✅ Aman Terkendali, lanjutkan!');
+      document.getElementById('total-budget-status').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+          <div class="flex flex-col items-center p-3 rounded-2xl" style="background: var(--bg-elevated);">
+            <svg viewBox="0 0 200 115" class="w-48 h-28 overflow-visible">
+              <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="var(--bg-subtle)" stroke-width="14" stroke-linecap="round" />
+              <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="${251.3 - (251.3 * Math.min(100, pct)) / 100}" style="transition: stroke-dashoffset 0.7s ease;" />
+              <g style="transform-origin: 100px 100px; transform: rotate(${deg}deg); transition: transform 0.75s cubic-bezier(0.34,1.4,0.64,1);">
+                <line x1="100" y1="100" x2="100" y2="34" stroke="var(--text-primary)" stroke-width="4" stroke-linecap="round" />
+                <circle cx="100" cy="100" r="7" fill="${col}" />
+              </g>
+            </svg>
+            <p class="font-mono-num text-lg font-extrabold -mt-2" style="color:${col};">${pct}%</p>
+            <p class="text-[11px] font-bold mt-0.5 text-center">${statusText}</p>
+            <p class="text-[11px] font-mono-num mt-0.5" style="color: var(--text-muted);">Terpakai ${formatRp(sum.expense)}/${formatRp(state.totalBudget || 0)}</p>
+          </div>
+          <div class="p-4 rounded-2xl space-y-2.5" style="background: var(--bg-elevated); border: 1.5px dashed var(--border-strong);">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-lg" style="background: var(--accent-soft); color: var(--accent);">Tantangan Hemat</span>
+              <button type="button" id="btn-spin-challenge" class="tactile-btn btn-ghost px-2.5 py-1 rounded-xl text-[11px] font-bold">🎲 Acak</button>
+            </div>
+            <p id="challenge-text" class="text-xs sm:text-sm font-extrabold leading-snug">No kopi/boba beli luar hari ini · Hemat Rp 30.000!</p>
+            <button type="button" id="btn-accept-challenge" class="tactile-btn btn-primary w-full py-2 rounded-xl text-xs">Ambil Tantangan Ini! ⚡</button>
+          </div>
+        </div>`;
+      const challenges = [
+        'No kopi/boba beli luar hari ini · Hemat Rp 30.000!',
+        'Bawa bekal/masak 1x hari ini · Hemat Rp 25.000!',
+        'Tahan checkout keranjang belanja 24 jam · Hemat Rp 75.000!',
+        'Hari tanpa ongkir/delivery makanan · Hemat Rp 20.000!',
+        'Sisihkan recehan Rp 15.000 ke Target Impian sekarang!'
+      ];
+      let chIdx = 0;
+      document.getElementById('btn-spin-challenge')?.addEventListener('click', () => {
+        playSfx('pop');
+        chIdx = (chIdx + 1) % challenges.length;
+        const ct = document.getElementById('challenge-text');
+        if (ct) { ct.textContent = challenges[chIdx]; animEl(ct, [{ transform: 'scale(0.92)', opacity: 0.4 }, { transform: 'scale(1)', opacity: 1 }], { duration: 240 }); }
+      });
+      document.getElementById('btn-accept-challenge')?.addEventListener('click', () => {
+        playSfx('coin');
+        if (window.confetti) confetti({ particleCount: 40, spread: 58, origin: { y: 0.65 } });
+        showToast('Tantangan diterima! Semangat hematnya 🔥', 'good');
+      });
 
       document.getElementById('category-budgets-list').innerHTML = EXPENSE_CATEGORIES.map(cat => {
         const limit = state.categoryBudgets[cat] || 0;
@@ -2278,6 +2486,28 @@ notify pgrst, 'reload schema';`;
 
     function renderReport() {
       const sum = computeSummary();
+      const wrapEl = document.getElementById('report-wrapped-card');
+      if (wrapEl) {
+        const persona = sum.txs.length === 0
+          ? { title: 'Fresh Starter ✨', sub: 'Lembaran baru dari Rp 0, siap cetak rekor tabungan!' }
+          : sum.savingRate >= 30
+            ? { title: 'Sultan Hemat 👑', sub: `Rasio tabunganmu ${sum.savingRate}% — top tier disiplin!` }
+            : sum.income > sum.expense
+              ? { title: 'Pejuang Cuan ⚡', sub: `Arus kas surplus ${formatRp(sum.income - sum.expense)} bulan ini!` }
+              : { title: 'Penikmat Hidup 🧋', sub: 'Bulan ini agak deras, yuk nyalakan mode Anti-Boros!' };
+        wrapEl.innerHTML = `
+          <div class="space-y-1 max-w-md">
+            <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm">KasKu Wrapped · ${(document.getElementById('global-month-filter')?.value || currentMonthKey())}</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight">${persona.title}</h3>
+            <p class="text-xs sm:text-sm opacity-90">${persona.sub}</p>
+          </div>
+          <button type="button" id="btn-share-wrapped" class="tactile-btn px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-900 shadow-md">Salin Story WA ✨</button>`;
+        document.getElementById('btn-share-wrapped')?.addEventListener('click', () => {
+          playSfx('coin');
+          if (window.confetti) confetti({ particleCount: 36, spread: 55, origin: { y: 0.6 } });
+          copyText(`✨ KasKu Wrapped (${(document.getElementById('global-month-filter')?.value || currentMonthKey())})\nPersona: ${persona.title}\nMasuk: ${formatRp(sum.income)}\nKeluar: ${formatRp(sum.expense)}\nRasio Tabungan: ${sum.savingRate}%`, 'Story Wrapped disalin! Siap paste ke WA/IG');
+        });
+      }
       document.getElementById('report-summary-cards').innerHTML = `
         <div class="app-card p-4"><p class="text-xs" style="color: var(--text-muted);">Pemasukan</p><p class="text-xl font-extrabold font-mono-num mt-1" style="color: var(--good);">${formatRp(sum.income)}</p></div>
         <div class="app-card p-4"><p class="text-xs" style="color: var(--text-muted);">Pengeluaran</p><p class="text-xl font-extrabold font-mono-num mt-1" style="color: var(--danger);">${formatRp(sum.expense)}</p></div>
@@ -2426,17 +2656,37 @@ notify pgrst, 'reload schema';`;
       const lbl = document.getElementById('cloud-btn-label');
       const loggedBox = document.getElementById('cloud-logged-in');
       const authBox = document.getElementById('cloud-auth-panel');
+      const lapStatus = document.getElementById('laporan-account-status');
+      const lapSub = document.getElementById('laporan-account-sub');
+      const btnLapIn = document.getElementById('btn-laporan-login');
+      const btnLapSync = document.getElementById('btn-laporan-sync');
+      const btnLapOut = document.getElementById('btn-laporan-logout');
+      const ownerCfgBox = document.getElementById('sb-owner-settings');
+      if (ownerCfgBox) {
+        const preConfigured = Boolean(DEFAULT_SUPABASE_URL && DEFAULT_SUPABASE_ANON_KEY && DEFAULT_SUPABASE_ANON_KEY !== 'TEMPEL_ANON_KEY_DISINI');
+        ownerCfgBox.classList.toggle('hidden', preConfigured);
+      }
       if (sbUser) {
         dot.style.background = '#4ade80';
-        lbl.textContent = 'Cloud ✓';
+        lbl.textContent = 'Akun';
         loggedBox.classList.remove('hidden');
         authBox.classList.add('hidden');
         document.getElementById('cloud-user-email').textContent = sbUser.email || 'Pengguna';
+        if (lapStatus) lapStatus.textContent = sbUser.email || 'Akun Aktif';
+        if (lapSub) lapSub.textContent = 'Tersinkronisasi otomatis ke Cloud lintas perangkat';
+        btnLapIn?.classList.add('hidden');
+        btnLapSync?.classList.remove('hidden');
+        btnLapOut?.classList.remove('hidden');
       } else {
-        dot.style.background = 'rgba(255,255,255,0.7)';
+        dot.style.background = 'rgba(255,255,255,0.75)';
         lbl.textContent = 'Masuk';
         loggedBox.classList.add('hidden');
         authBox.classList.remove('hidden');
+        if (lapStatus) lapStatus.textContent = 'Belum masuk akun';
+        if (lapSub) lapSub.textContent = 'Data saat ini hanya tersimpan di perangkat ini';
+        btnLapIn?.classList.remove('hidden');
+        btnLapSync?.classList.add('hidden');
+        btnLapOut?.classList.add('hidden');
       }
       const bL = document.getElementById('auth-tab-login'), bS = document.getElementById('auth-tab-signup'), bSub = document.getElementById('btn-cloud-submit');
       bL.style.background = authMode === 'login' ? 'var(--accent)' : 'transparent';
@@ -2470,21 +2720,53 @@ notify pgrst, 'reload schema';`;
       } catch (e) { if (notify) showToast('Gagal sync Cloud', 'danger'); }
     }
 
-    async function pullStateFromCloud(notify = true) {
+    async function pullStateFromCloud(notify = true, onlyIfNewer = false) {
       if (!sbClient || !sbUser) return;
       try {
-        const { data, error } = await sbClient.from('kasku_user_data').select('payload').eq('user_id', sbUser.id).maybeSingle();
+        const { data, error } = await sbClient.from('kasku_user_data').select('payload, updated_at').eq('user_id', sbUser.id).maybeSingle();
         if (error) throw error;
+        let savedOwner = null;
+        try { savedOwner = localStorage.getItem(STORAGE_OWNER_KEY); } catch (e) {}
+
         if (data?.payload && Array.isArray(data.payload.transactions)) {
-          state = { ...getEmptyState(state.mode), ...data.payload, onboarded: true };
+          if (onlyIfNewer && savedOwner === sbUser.id && state.updatedAt && data.updated_at) {
+            if (new Date(data.updated_at).getTime() <= new Date(state.updatedAt).getTime()) return;
+          }
+          state = { ...getEmptyState(state.mode), ...data.payload, updatedAt: data.updated_at || new Date().toISOString(), onboarded: true };
+          try { localStorage.setItem(STORAGE_OWNER_KEY, sbUser.id); } catch (e) {}
           saveState(true);
           applyMode(state.mode);
           renderAll();
           if (notify) showToast('Data Cloud dimuat!', 'good');
         } else {
+          // Security mitigation: if localStorage belonged to a DIFFERENT user, NEVER upload it to this new account!
+          if (savedOwner && savedOwner !== sbUser.id) {
+            state = getEmptyState(state.mode);
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            renderAll();
+          }
+          try { localStorage.setItem(STORAGE_OWNER_KEY, sbUser.id); } catch (e) {}
           await pushStateToCloud(false);
         }
       } catch (e) { if (notify) showToast('Gagal memuat data Cloud', 'danger'); }
+    }
+
+    async function performSafeLogout() {
+      if (sbClient && sbUser) {
+        await pushStateToCloud(false).catch(() => {});
+        await sbClient.auth.signOut().catch(() => {});
+      }
+      sbUser = null;
+      const keepMode = state.mode || 'cewe';
+      state = getEmptyState(keepMode);
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(STORAGE_OWNER_KEY);
+      } catch (e) {}
+      updateCloudUI();
+      renderAll();
+      closeModal('modal-cloud');
+      showToast('Berhasil keluar. Data lokal dibersihkan!', 'good');
     }
 
     function updateOnboardingBanner() {
@@ -2551,7 +2833,7 @@ notify pgrst, 'reload schema';`;
       if (editTx) { const tx = state.transactions.find(t => t.id === editTx.dataset.editTx); if (tx) openAddTxModal(tx.type, tx.wallet, tx); return; }
 
       const delTx = e.target.closest('[data-del-tx]');
-      if (delTx) { state.transactions = state.transactions.filter(t => t.id !== delTx.dataset.delTx); saveState(); renderAll(); showToast('Catatan dihapus'); return; }
+      if (delTx) { const remTx = state.transactions.find(t => t.id === delTx.dataset.delTx); state.transactions = state.transactions.filter(t => t.id !== delTx.dataset.delTx); saveState(); renderAll(); if (remTx) showUndoToast(`Catatan "${remTx.note || remTx.category}" dihapus`, () => { state.transactions.unshift(remTx); saveState(); renderAll(); }); return; }
 
       const topupG = e.target.closest('[data-topup-goal]');
       if (topupG) {
@@ -2952,7 +3234,53 @@ notify pgrst, 'reload schema';`;
         } catch (err) { showToast(err?.message || 'Gagal masuk', 'danger'); }
       });
       document.getElementById('btn-cloud-sync-now').addEventListener('click', () => pushStateToCloud(true));
-      document.getElementById('btn-cloud-logout').addEventListener('click', async () => { if (sbClient) await sbClient.auth.signOut().catch(() => {}); sbUser = null; updateCloudUI(); showToast('Keluar dari akun Cloud'); });
+      function burstKikoEmoji(emoji) {
+        const box = document.getElementById('kiko-stage-box');
+        if (!box) return;
+        const fx = document.createElement('span');
+        fx.className = 'kiko-emoji-fx';
+        fx.textContent = emoji;
+        fx.style.left = (38 + Math.random() * 24) + '%';
+        box.appendChild(fx);
+        setTimeout(() => fx.remove(), 980);
+      }
+      document.getElementById('btn-kiko-coffee')?.addEventListener('click', () => {
+        playSfx('pop'); burstKikoEmoji('☕'); burstKikoEmoji('✨');
+        triggerKikoMood('happy', 2600, '"Slurp! Makasih kopinya, Kiko makin semangat jaga dompetmu!"');
+      });
+      document.getElementById('btn-kiko-coin')?.addEventListener('click', () => {
+        playSfx('coin'); burstKikoEmoji('🪙'); burstKikoEmoji('💸');
+        if (window.confetti) confetti({ particleCount: 24, spread: 48, origin: { y: 0.55 } });
+        triggerKikoMood('happy', 2600, '"Cling! Semoga rezeki & cuanmu makin deras bulan ini!"');
+      });
+      document.getElementById('btn-kiko-vibe')?.addEventListener('click', () => {
+        playSfx('tab'); burstKikoEmoji('🎧'); burstKikoEmoji('🔥');
+        triggerKikoMood('idle', 2600, '"Mode santai aktif! Tetap chill tapi saldo tetap naik."');
+      });
+
+      document.getElementById('btn-cloud-logout').addEventListener('click', performSafeLogout);
+      document.getElementById('btn-laporan-login')?.addEventListener('click', () => openModal('modal-cloud'));
+      document.getElementById('btn-laporan-sync')?.addEventListener('click', () => pullStateFromCloud(true, false));
+      document.getElementById('btn-laporan-logout')?.addEventListener('click', performSafeLogout);
+
+      document.getElementById('btn-forgot-password')?.addEventListener('click', async () => {
+        if (!sbClient) { showToast('Server Cloud belum tersambung', 'danger'); return; }
+        const email = (document.getElementById('cloud-email')?.value || '').trim();
+        if (!email) { showToast('Isi alamat email dulu di atas', 'danger'); document.getElementById('cloud-email')?.focus(); return; }
+        try {
+          const { error } = await sbClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + window.location.pathname });
+          if (error) throw error;
+          showToast('Link reset password dikirim ke email!', 'good');
+        } catch (err) {
+          showToast(err.message || 'Gagal kirim reset password', 'danger');
+        }
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && sbClient && sbUser) {
+          pullStateFromCloud(false, true);
+        }
+      });
 
       // PWA Install
       document.getElementById('btn-trigger-pwa-install').addEventListener('click', async () => {
@@ -2979,11 +3307,25 @@ notify pgrst, 'reload schema';`;
       });
       document.getElementById('input-restore-json').addEventListener('change', e => {
         const f = e.target.files[0]; if (!f) return;
+        if (f.size > 2 * 1024 * 1024) { showToast('File terlalu besar (maks. 2MB)', 'danger'); e.target.value = ''; return; }
         const r = new FileReader();
         r.onload = ev => {
           try {
-            const imp = JSON.parse(ev.target.result); if (!Array.isArray(imp.transactions)) throw new Error();
-            state = { ...getEmptyState(state.mode), ...imp, onboarded: true }; saveState(); applyMode(state.mode); renderAll(); showToast('Data dipulihkan!', 'good');
+            const imp = JSON.parse(ev.target.result);
+            if (!imp || typeof imp !== 'object' || !Array.isArray(imp.transactions)) throw new Error();
+            const safeMode = imp.mode === 'cowo' ? 'cowo' : 'cewe';
+            state = {
+              ...getEmptyState(safeMode),
+              transactions: imp.transactions,
+              goals: Array.isArray(imp.goals) ? imp.goals : [],
+              installments: Array.isArray(imp.installments) ? imp.installments : [],
+              debts: Array.isArray(imp.debts) ? imp.debts : [],
+              recurring: Array.isArray(imp.recurring) ? imp.recurring : [],
+              totalBudget: Number(imp.totalBudget) >= 0 ? Number(imp.totalBudget) : 0,
+              categoryBudgets: (imp.categoryBudgets && typeof imp.categoryBudgets === 'object' && !Array.isArray(imp.categoryBudgets)) ? imp.categoryBudgets : {},
+              onboarded: true
+            };
+            saveState(); applyMode(state.mode); renderAll(); showToast('Data dipulihkan!', 'good');
           } catch (err) { showToast('File JSON tidak valid', 'danger'); }
         };
         r.readAsText(f); e.target.value = '';
