@@ -3,11 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#059669" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="KasKu" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <title>KasKu — Catatan Keuangan Pribadi</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
   <style>
     :root,
     html[data-theme="matcha"] {
@@ -324,37 +331,46 @@
       <!-- Desktop Sliding-Pill Nav -->
       <nav class="hidden lg:flex items-center nav-track" id="desktop-nav">
         <div id="nav-pill"></div>
-        <button data-tab="dashboard" class="nav-btn is-active px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+        <button data-tab="dashboard" class="nav-btn is-active px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
           <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Ringkasan
         </button>
-        <button data-tab="transaksi" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+        <button data-tab="transaksi" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
           <i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i> Transaksi
         </button>
-        <button data-tab="target" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+        <button data-tab="target" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
           <i data-lucide="target" class="w-3.5 h-3.5"></i> Target
         </button>
-        <button data-tab="utang" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+        <button data-tab="utang" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
           <i data-lucide="receipt" class="w-3.5 h-3.5"></i> Cicilan
         </button>
-        <button data-tab="antiboros" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+        <button data-tab="antiboros" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
           <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> Anti-Boros
         </button>
-        <button data-tab="laporan" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+        <button data-tab="laporan" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
           <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Laporan
         </button>
       </nav>
 
       <!-- Utility Controls -->
       <div class="flex items-center gap-1.5">
-        <button id="btn-open-cmd" class="tactile-btn btn-ghost hidden sm:inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-medium" title="Buka Menu Cepat (Ctrl+K)">
+        <button id="btn-open-cmd" class="tactile-btn btn-ghost hidden xl:inline-flex items-center gap-1.5 px-2 py-1.5 rounded-xl text-xs font-medium" title="Buka Menu Cepat (Ctrl+K)">
           <i data-lucide="search" class="w-3.5 h-3.5" style="color: var(--text-muted);"></i>
           <span style="color: var(--text-secondary);">Cepat</span>
           <kbd class="font-mono-num text-[10px] px-1.5 py-0.5 rounded whitespace-nowrap" style="background: var(--bg-subtle); color: var(--text-muted);">Ctrl K</kbd>
         </button>
 
+        <button id="btn-open-cloud" class="tactile-btn btn-ghost px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap" title="Login &amp; Sinkronisasi Cloud Supabase">
+          <span id="cloud-dot" class="w-2 h-2 rounded-full" style="background: var(--text-muted);"></span>
+          <span id="cloud-btn-label" class="hidden sm:inline">Cloud</span>
+        </button>
+
+        <button id="btn-install-pwa" class="tactile-btn btn-ghost w-9 h-9 rounded-xl flex items-center justify-center" title="Install ke Layar Utama HP (PWA)">
+          <i data-lucide="smartphone" class="w-4 h-4" style="color: var(--accent);"></i>
+        </button>
+
         <button id="btn-cycle-theme" class="tactile-btn btn-ghost px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5" title="Ganti Tema Studio">
           <i data-lucide="palette" class="w-3.5 h-3.5" style="color: var(--accent);"></i>
-          <span id="theme-label" class="hidden md:inline">Matcha</span>
+          <span id="theme-label" class="hidden xl:inline">Matcha</span>
         </button>
 
         <button id="btn-toggle-sfx" class="tactile-btn btn-ghost w-9 h-9 rounded-xl flex items-center justify-center" title="Suara Efek UI">
@@ -404,6 +420,30 @@
 
     <!-- ===================== VIEW: RINGKASAN (DASHBOARD) ===================== -->
     <section id="view-dashboard" class="space-y-6">
+
+      <!-- First-Time User Onboarding Strip -->
+      <div id="onboarding-banner" class="hidden studio-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4" style="border-left: 4px solid var(--accent);">
+        <div class="space-y-1 max-w-xl">
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-md" style="background: var(--accent-soft); color: var(--accent);">Baru di KasKu?</span>
+            <span class="text-xs font-bold">Pilih cara mulai bukumu sendiri</span>
+          </div>
+          <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+            Sekarang kamu sedang melihat data contoh. Klik <strong>Mulai Dompet Kosong</strong> untuk mengisi saldo aslimu dari nol, atau <strong>Pakai Data Contoh</strong> untuk tes fitur dulu.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-start-fresh" class="tactile-btn btn-primary px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Mulai Dompet Kosong
+          </button>
+          <button id="btn-keep-sample" class="tactile-btn btn-ghost px-3.5 py-2 rounded-xl text-xs font-semibold">
+            Pakai Data Contoh
+          </button>
+          <button id="btn-onboard-cloud" class="tactile-btn btn-ghost px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="cloud" class="w-3.5 h-3.5" style="color: var(--accent);"></i> Login Cloud
+          </button>
+        </div>
+      </div>
 
       <!-- Handcrafted Pixel Studio Desk Stage (Kiko) + Health Ring -->
       <div class="studio-card p-5 sm:p-6">
@@ -1128,6 +1168,120 @@
     </div>
   </div>
 
+  <!-- ===================== MODAL: MULAI DOMPET KOSONG ===================== -->
+  <div id="modal-fresh-start" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="studio-card w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base">Mulai dari Dompet Kosong</h3>
+          <p class="text-xs" style="color: var(--text-muted);">Data contoh akan dihapus dan diganti saldo aslimu</p>
+        </div>
+        <button data-close-modal="modal-fresh-start" class="tactile-btn btn-ghost w-8 h-8 rounded-lg flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="form-fresh-start" class="space-y-3">
+        <div>
+          <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">Saldo Awal Rekening Bank (Rp)</label>
+          <input id="fresh-bank" type="number" min="0" step="10000" value="0" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">Saldo E-Wallet (Rp)</label>
+            <input id="fresh-ewallet" type="number" min="0" step="5000" value="0" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">Uang Tunai (Rp)</label>
+            <input id="fresh-cash" type="number" min="0" step="5000" value="0" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">Batas Pengeluaran Bulanan (Rp)</label>
+          <input id="fresh-budget" type="number" min="0" step="100000" value="3000000" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modal-fresh-start" class="tactile-btn btn-ghost px-4 py-2 rounded-xl text-xs font-semibold">Batal</button>
+          <button type="submit" class="tactile-btn btn-primary px-5 py-2 rounded-xl text-xs">Mulai Catatan Baru</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: CLOUD SYNC & LOGIN (SUPABASE) ===================== -->
+  <div id="modal-cloud" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="studio-card w-full max-w-md p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base">Akun &amp; Cloud Sync (Supabase)</h3>
+          <p class="text-xs" style="color: var(--text-muted);">Sinkronisasi otomatis lintas HP &amp; laptop dengan database cloud</p>
+        </div>
+        <button data-close-modal="modal-cloud" class="tactile-btn btn-ghost w-8 h-8 rounded-lg flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <!-- Logged-in Panel -->
+      <div id="cloud-logged-in" class="hidden p-4 rounded-xl space-y-3" style="background: var(--good-soft); border: 1px solid var(--good);">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-xs font-extrabold" style="color: var(--good);">Cloud Sync Aktif</p>
+            <p id="cloud-user-email" class="text-xs font-mono-num mt-0.5">-</p>
+          </div>
+          <span id="cloud-last-sync" class="text-[10px] font-mono-num px-2 py-0.5 rounded-md" style="background: var(--bg-surface); color: var(--text-secondary);">Tersinkron</span>
+        </div>
+        <div class="flex gap-2">
+          <button id="btn-cloud-sync-now" class="tactile-btn btn-primary flex-1 py-2 rounded-xl text-xs">Sinkron Sekarang</button>
+          <button id="btn-cloud-logout" class="tactile-btn btn-ghost px-3.5 py-2 rounded-xl text-xs font-bold" style="color: var(--danger);">Keluar</button>
+        </div>
+      </div>
+
+      <!-- Auth Form (Shown when Supabase connected & not logged in) -->
+      <div id="cloud-auth-panel" class="space-y-3">
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-xl" style="background: var(--bg-elevated);">
+          <button type="button" id="auth-tab-login" class="tactile-btn py-1.5 rounded-lg text-xs font-bold">Masuk</button>
+          <button type="button" id="auth-tab-signup" class="tactile-btn py-1.5 rounded-lg text-xs font-bold">Daftar Baru</button>
+        </div>
+        <form id="form-cloud-auth" class="space-y-2.5">
+          <input id="cloud-email" type="email" required placeholder="Email kamu" class="studio-input w-full px-3 py-2 text-xs" />
+          <input id="cloud-password" type="password" required minlength="6" placeholder="Password (min. 6 karakter)" class="studio-input w-full px-3 py-2 text-xs" />
+          <button type="submit" id="btn-cloud-submit" class="tactile-btn btn-primary w-full py-2.5 rounded-xl text-xs">Masuk ke Cloud</button>
+        </form>
+      </div>
+
+      <!-- Supabase Config Accordion -->
+      <div class="pt-3 border-t space-y-2.5" style="border-color: var(--border-hairline);">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-bold">Koneksi Project Supabase</p>
+          <button id="btn-copy-sql" type="button" class="tactile-btn btn-ghost px-2.5 py-1 rounded-lg text-[11px] font-semibold">Salin SQL Tabel</button>
+        </div>
+        <p class="text-[11px] leading-relaxed" style="color: var(--text-muted);">
+          Masukkan <strong>Project URL</strong> &amp; <strong>Anon Public Key</strong> dari dashboard Supabase-mu (atau tempel permanen di baris awal kode <code>index.html</code> agar semua teman langsung tersambung).
+        </p>
+        <input id="sb-url-input" type="url" placeholder="https://xxxx.supabase.co" class="studio-input w-full px-3 py-2 text-xs font-mono-num" />
+        <input id="sb-key-input" type="text" placeholder="eyJhbGciOiJIUzI1NiIs..." class="studio-input w-full px-3 py-2 text-xs font-mono-num" />
+        <button id="btn-save-sb-config" type="button" class="tactile-btn btn-ghost w-full py-2 rounded-xl text-xs font-bold">Simpan Koneksi Supabase</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: INSTALL PWA ===================== -->
+  <div id="modal-pwa" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="studio-card w-full max-w-sm p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base">Install KasKu di HP</h3>
+        <button data-close-modal="modal-pwa" class="tactile-btn btn-ghost w-8 h-8 rounded-lg flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="pwa-prompt-area" class="space-y-3 text-xs leading-relaxed" style="color: var(--text-secondary);">
+        <p>KasKu mendukung <strong>PWA (Progressive Web App)</strong> sehingga bisa dipasang di layar utama HP tanpa Play Store / App Store:</p>
+        <div class="p-3 rounded-xl space-y-1.5" style="background: var(--bg-elevated); border: 1px solid var(--border-hairline);">
+          <p class="font-bold" style="color: var(--text-primary);">Android (Chrome):</p>
+          <p>Tap ikon <strong>⋮ (Titik Tiga)</strong> di pojok kanan atas &rarr; pilih <strong>Tambahkan ke layar utama / Install aplikasi</strong>.</p>
+        </div>
+        <div class="p-3 rounded-xl space-y-1.5" style="background: var(--bg-elevated); border: 1px solid var(--border-hairline);">
+          <p class="font-bold" style="color: var(--text-primary);">iPhone (Safari):</p>
+          <p>Tap tombol <strong>Share (kotak panah atas)</strong> &rarr; pilih <strong>Add to Home Screen</strong>.</p>
+        </div>
+      </div>
+      <button id="btn-trigger-pwa-install" class="hidden tactile-btn btn-primary w-full py-2.5 rounded-xl text-xs">Install Sekarang</button>
+    </div>
+  </div>
+
   <!-- ===================== MODAL: KONFIRMASI RESET ===================== -->
   <div id="modal-confirm-reset" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
     <div class="studio-card w-full max-w-sm p-6 space-y-4">
@@ -1142,6 +1296,25 @@
 
   <script>
     const STORAGE_KEY = 'kasku_app_state_v1';
+    const SB_CONFIG_KEY = 'kasku_supabase_cfg_v1';
+    // Isi Project URL & Anon Key Supabase di sini agar langsung aktif untuk semua user publik:
+    const DEFAULT_SUPABASE_URL = '';
+    const DEFAULT_SUPABASE_ANON_KEY = '';
+
+    const SUPABASE_SETUP_SQL = `-- Jalankan sekali di Supabase > SQL Editor
+create table if not exists public.kasku_user_data (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  payload jsonb not null,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.kasku_user_data enable row level security;
+
+create policy "User hanya bisa akses datanya sendiri"
+  on public.kasku_user_data
+  for all
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);`;
     const EXPENSE_CATEGORIES = ['Makan & Minum', 'Transportasi', 'Belanja', 'Tagihan & Kos', 'Hiburan', 'Kesehatan', 'Cicilan', 'Lainnya'];
     const INCOME_CATEGORIES = ['Gaji', 'Freelance', 'Usaha', 'Investasi', 'Hadiah', 'Lainnya'];
     const WALLETS = [
@@ -1266,6 +1439,7 @@
     function getSampleState() {
       return {
         theme: 'matcha',
+        onboarded: false,
         sfx: true,
         selectedMonth: todayISO().slice(0, 7),
         totalBudget: 3500000,
@@ -1326,10 +1500,15 @@
       }
     }
 
-    function saveState() {
+    let cloudPushTimer = null;
+    function saveState(skipCloud = false) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
+      if (!skipCloud && sbClient && sbUser) {
+        clearTimeout(cloudPushTimer);
+        cloudPushTimer = setTimeout(() => pushStateToCloud(false), 900);
+      }
     }
 
     // ==================== FORMATTERS & HELPERS ====================
@@ -2697,6 +2876,140 @@
       }
     });
 
+    // ==================== SUPABASE CLOUD SYNC & PWA ====================
+    let sbClient = null;
+    let sbUser = null;
+    let authMode = 'login';
+    let deferredInstallPrompt = null;
+
+    function getSupabaseConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(SB_CONFIG_KEY) || '{}');
+        return {
+          url: (saved.url || DEFAULT_SUPABASE_URL || '').trim(),
+          key: (saved.key || DEFAULT_SUPABASE_ANON_KEY || '').trim()
+        };
+      } catch (e) {
+        return { url: DEFAULT_SUPABASE_URL, key: DEFAULT_SUPABASE_ANON_KEY };
+      }
+    }
+
+    function updateCloudUI() {
+      const dot = document.getElementById('cloud-dot');
+      const lbl = document.getElementById('cloud-btn-label');
+      const loggedBox = document.getElementById('cloud-logged-in');
+      const authBox = document.getElementById('cloud-auth-panel');
+      const emailEl = document.getElementById('cloud-user-email');
+
+      if (sbUser) {
+        dot.style.background = 'var(--good)';
+        lbl.textContent = 'Tersinkron';
+        loggedBox.classList.remove('hidden');
+        authBox.classList.add('hidden');
+        emailEl.textContent = sbUser.email || 'Pengguna Cloud';
+      } else {
+        dot.style.background = sbClient ? 'var(--warn)' : 'var(--text-muted)';
+        lbl.textContent = 'Cloud';
+        loggedBox.classList.add('hidden');
+        authBox.classList.remove('hidden');
+      }
+
+      const bLogin = document.getElementById('auth-tab-login');
+      const bSign = document.getElementById('auth-tab-signup');
+      const bSub = document.getElementById('btn-cloud-submit');
+      if (bLogin && bSign && bSub) {
+        bLogin.style.background = authMode === 'login' ? 'var(--accent)' : 'transparent';
+        bLogin.style.color = authMode === 'login' ? 'var(--accent-ink)' : 'var(--text-secondary)';
+        bSign.style.background = authMode === 'signup' ? 'var(--accent)' : 'transparent';
+        bSign.style.color = authMode === 'signup' ? 'var(--accent-ink)' : 'var(--text-secondary)';
+        bSub.textContent = authMode === 'login' ? 'Masuk ke Cloud' : 'Buat Akun Baru';
+      }
+    }
+
+    async function initSupabase() {
+      const cfg = getSupabaseConfig();
+      const urlInp = document.getElementById('sb-url-input');
+      const keyInp = document.getElementById('sb-key-input');
+      if (urlInp) urlInp.value = cfg.url;
+      if (keyInp) keyInp.value = cfg.key;
+
+      if (!cfg.url || !cfg.key || !window.supabase || !window.supabase.createClient) {
+        sbClient = null;
+        sbUser = null;
+        updateCloudUI();
+        return;
+      }
+      try {
+        sbClient = window.supabase.createClient(cfg.url, cfg.key);
+        const { data } = await sbClient.auth.getSession();
+        sbUser = data?.session?.user || null;
+        updateCloudUI();
+        if (sbUser) await pullStateFromCloud(false);
+      } catch (e) {
+        sbClient = null;
+        sbUser = null;
+        updateCloudUI();
+      }
+    }
+
+    async function pushStateToCloud(notify = true) {
+      if (!sbClient || !sbUser) return;
+      try {
+        const { error } = await sbClient
+          .from('kasku_user_data')
+          .upsert({ user_id: sbUser.id, payload: state, updated_at: new Date().toISOString() });
+        if (error) throw error;
+        const ls = document.getElementById('cloud-last-sync');
+        if (ls) ls.textContent = 'Sync ' + new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+        if (notify) showToast('Data tersinkron ke Cloud!', 'good');
+      } catch (e) {
+        if (notify) showToast('Gagal sync Cloud: pastikan tabel SQL sudah dibuat', 'danger');
+      }
+    }
+
+    async function pullStateFromCloud(notify = true) {
+      if (!sbClient || !sbUser) return;
+      try {
+        const { data, error } = await sbClient
+          .from('kasku_user_data')
+          .select('payload')
+          .eq('user_id', sbUser.id)
+          .maybeSingle();
+        if (error) throw error;
+        if (data && data.payload && Array.isArray(data.payload.transactions)) {
+          state = { ...getSampleState(), ...data.payload, onboarded: true };
+          saveState(true);
+          applyTheme(state.theme || 'matcha');
+          renderAll();
+          updateOnboardingBanner();
+          if (notify) showToast('Data Cloud dimuat!', 'good');
+        } else {
+          await pushStateToCloud(false);
+        }
+      } catch (e) {
+        if (notify) showToast('Belum bisa membaca Cloud: cek SQL tabel Supabase', 'danger');
+      }
+    }
+
+    function updateOnboardingBanner() {
+      const banner = document.getElementById('onboarding-banner');
+      if (!banner) return;
+      banner.classList.toggle('hidden', !!state.onboarded);
+    }
+
+    function registerPwaSupport() {
+      // Only register Service Worker on real http(s) origin (skip sandboxed preview)
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      }
+      window.addEventListener('beforeinstallprompt', e => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const btn = document.getElementById('btn-trigger-pwa-install');
+        if (btn) btn.classList.remove('hidden');
+      });
+    }
+
     // ==================== INITIALIZATION ====================
     window.addEventListener('DOMContentLoaded', () => {
       state = loadState();
@@ -3034,6 +3347,112 @@
         closeModal('modal-confirm-reset');
         renderAll();
         showToast('Data dikembalikan ke contoh awal', 'info');
+      });
+
+      // Onboarding, Cloud Sync & PWA wiring
+      updateOnboardingBanner();
+      initSupabase();
+      registerPwaSupport();
+
+      document.getElementById('btn-start-fresh').addEventListener('click', () => openModal('modal-fresh-start'));
+      document.getElementById('btn-keep-sample').addEventListener('click', () => {
+        state.onboarded = true;
+        saveState();
+        updateOnboardingBanner();
+        showToast('Siap! Kamu bisa mulai eksplorasi data contoh', 'good');
+      });
+      document.getElementById('btn-onboard-cloud').addEventListener('click', () => openModal('modal-cloud'));
+      document.getElementById('form-fresh-start').addEventListener('submit', e => {
+        e.preventDefault();
+        const bBank = Math.max(0, Number(document.getElementById('fresh-bank').value) || 0);
+        const bEw = Math.max(0, Number(document.getElementById('fresh-ewallet').value) || 0);
+        const bCash = Math.max(0, Number(document.getElementById('fresh-cash').value) || 0);
+        const bLim = Math.max(0, Number(document.getElementById('fresh-budget').value) || 3000000);
+        const initTxs = [];
+        const now = Date.now();
+        if (bBank > 0) initTxs.push({ id: 'init_b_' + now, type: 'income', amount: bBank, category: 'Lainnya', wallet: 'Bank', date: todayISO(), note: 'Saldo Awal Rekening Bank' });
+        if (bEw > 0) initTxs.push({ id: 'init_e_' + now, type: 'income', amount: bEw, category: 'Lainnya', wallet: 'E-Wallet', date: todayISO(), note: 'Saldo Awal E-Wallet' });
+        if (bCash > 0) initTxs.push({ id: 'init_c_' + now, type: 'income', amount: bCash, category: 'Lainnya', wallet: 'Tunai', date: todayISO(), note: 'Saldo Awal Tunai' });
+        state = {
+          ...getSampleState(),
+          theme: state.theme,
+          sfx: state.sfx,
+          onboarded: true,
+          selectedMonth: todayISO().slice(0, 7),
+          totalBudget: bLim,
+          categoryBudgets: {},
+          transactions: initTxs,
+          goals: [],
+          installments: [],
+          debts: [],
+          recurring: []
+        };
+        saveState();
+        closeModal('modal-fresh-start');
+        updateOnboardingBanner();
+        renderAll();
+        playSfx('coin');
+        triggerKikoMood('happy', 3000, '"Buku kas barumu sudah siap! Yuk mulai catat dari nol."');
+        showToast('Dompet baru berhasil dibuat!', 'good');
+      });
+
+      document.getElementById('btn-open-cloud').addEventListener('click', () => { updateCloudUI(); openModal('modal-cloud'); });
+      document.getElementById('auth-tab-login').addEventListener('click', () => { authMode = 'login'; updateCloudUI(); });
+      document.getElementById('auth-tab-signup').addEventListener('click', () => { authMode = 'signup'; updateCloudUI(); });
+      document.getElementById('btn-copy-sql').addEventListener('click', () => copyText(SUPABASE_SETUP_SQL, 'SQL Tabel Supabase berhasil disalin!'));
+      document.getElementById('btn-save-sb-config').addEventListener('click', async () => {
+        const url = document.getElementById('sb-url-input').value.trim();
+        const key = document.getElementById('sb-key-input').value.trim();
+        if (!url || !key) { showToast('Isi Project URL & Anon Key Supabase dulu', 'danger'); return; }
+        try { localStorage.setItem(SB_CONFIG_KEY, JSON.stringify({ url, key })); } catch (e) {}
+        await initSupabase();
+        showToast('Koneksi Supabase tersimpan! Silakan Login / Daftar.', 'good');
+      });
+      document.getElementById('form-cloud-auth').addEventListener('submit', async e => {
+        e.preventDefault();
+        if (!sbClient) { showToast('Isi Project URL & Anon Key Supabase di bawah dulu ya', 'danger'); return; }
+        const email = document.getElementById('cloud-email').value.trim();
+        const password = document.getElementById('cloud-password').value;
+        try {
+          if (authMode === 'signup') {
+            const { data, error } = await sbClient.auth.signUp({ email, password });
+            if (error) throw error;
+            sbUser = data?.user || null;
+            updateCloudUI();
+            if (data?.session) {
+              await pushStateToCloud(false);
+              showToast('Akun dibuat & data tersinkron ke Cloud!', 'good');
+            } else {
+              showToast('Akun dibuat! Cek email untuk konfirmasi lalu Login.', 'good');
+            }
+          } else {
+            const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
+            if (error) throw error;
+            sbUser = data?.user || null;
+            updateCloudUI();
+            await pullStateFromCloud(true);
+            closeModal('modal-cloud');
+          }
+        } catch (err) {
+          showToast(err?.message || 'Gagal autentikasi Supabase', 'danger');
+        }
+      });
+      document.getElementById('btn-cloud-sync-now').addEventListener('click', () => pushStateToCloud(true));
+      document.getElementById('btn-cloud-logout').addEventListener('click', async () => {
+        if (sbClient) await sbClient.auth.signOut().catch(() => {});
+        sbUser = null;
+        updateCloudUI();
+        showToast('Keluar dari akun Cloud (data lokal tetap aman)', 'info');
+      });
+
+      document.getElementById('btn-install-pwa').addEventListener('click', () => openModal('modal-pwa'));
+      document.getElementById('btn-trigger-pwa-install').addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        document.getElementById('btn-trigger-pwa-install').classList.add('hidden');
+        closeModal('modal-pwa');
       });
 
       window.addEventListener('resize', () => moveNavPill(activeTab, false));
