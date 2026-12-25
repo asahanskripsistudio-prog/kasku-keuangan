@@ -760,7 +760,7 @@
             <p class="text-xs" style="color: var(--text-muted);">Kiko akan langsung memberi sinyal kalau pengeluaran mendekati batas</p>
           </div>
           <div class="flex items-center gap-2">
-            <input id="input-total-budget" type="number" min="0" step="50000" class="studio-input px-3 py-2 text-xs font-mono-num w-40" placeholder="Contoh: 3500000" />
+            <input id="input-total-budget" type="number" min="0" step="1" class="studio-input px-3 py-2 text-xs font-mono-num w-40" placeholder="Contoh: 3500000" />
             <button id="btn-save-total-budget" class="tactile-btn btn-primary px-4 py-2 rounded-xl text-xs">Simpan</button>
           </div>
         </div>
@@ -883,7 +883,7 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">Nominal (Rp)</label>
-            <input id="tx-amount" type="number" required min="1" step="500" placeholder="50000" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
+            <input id="tx-amount" type="number" required min="1" step="1" placeholder="50000" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
           </div>
           <div>
             <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">Tanggal</label>
@@ -944,7 +944,7 @@
         </div>
         <div>
           <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">Nominal Pindah (Rp)</label>
-          <input id="tf-amount" type="number" required min="1000" step="1000" placeholder="200000" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
+          <input id="tf-amount" type="number" required min="1000" step="1" placeholder="200000" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
         </div>
         <div>
           <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">Catatan</label>
@@ -976,11 +976,11 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">Harga Barang (Rp)</label>
-            <input id="imp-price" type="number" min="1000" step="10000" placeholder="450000" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
+            <input id="imp-price" type="number" min="1000" step="1" placeholder="450000" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
           </div>
           <div>
             <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">Penghasilan / Hari (Rp)</label>
-            <input id="imp-daily" type="number" min="10000" step="10000" value="200000" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
+            <input id="imp-daily" type="number" min="10000" step="1" value="200000" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
           </div>
         </div>
         <button id="btn-calc-impulse" class="tactile-btn btn-primary w-full py-2.5 rounded-xl text-xs">Hitung Kelayakan</button>
@@ -1007,7 +1007,7 @@
         <div class="grid grid-cols-3 gap-2.5">
           <div>
             <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">Subtotal (Rp)</label>
-            <input id="split-subtotal" type="number" min="0" step="5000" placeholder="240000" class="studio-input w-full px-3 py-2 text-xs font-mono-num" />
+            <input id="split-subtotal" type="number" min="0" step="1" placeholder="240000" class="studio-input w-full px-3 py-2 text-xs font-mono-num" />
           </div>
           <div>
             <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">Pajak/Svc (%)</label>
@@ -1088,11 +1088,11 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">Target Dana (Rp)</label>
-            <input id="goal-target" type="number" required min="10000" step="50000" placeholder="5000000" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
+            <input id="goal-target" type="number" required min="10000" step="1" placeholder="5000000" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
           </div>
           <div>
             <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">Terkumpul Awal (Rp)</label>
-            <input id="goal-saved" type="number" min="0" step="10000" value="0" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
+            <input id="goal-saved" type="number" min="0" step="1" value="0" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
           </div>
         </div>
         <div>
@@ -1119,7 +1119,7 @@
         <p id="topup-goal-name" class="text-xs font-bold" style="color: var(--accent);"></p>
         <div>
           <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">Nominal Ditabung (Rp)</label>
-          <input id="topup-amount" type="number" required min="1000" step="10000" placeholder="250000" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
+          <input id="topup-amount" type="number" required min="1000" step="1" placeholder="250000" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" data-close-modal="modal-topup-goal" class="tactile-btn btn-ghost px-4 py-2 rounded-xl text-xs font-semibold">Batal</button>
@@ -1211,21 +1211,21 @@
       <form id="form-fresh-start" class="space-y-3">
         <div>
           <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">Saldo Awal Rekening Bank (Rp)</label>
-          <input id="fresh-bank" type="number" min="0" step="10000" value="0" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
+          <input id="fresh-bank" type="number" min="0" step="1" value="0" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">Saldo E-Wallet (Rp)</label>
-            <input id="fresh-ewallet" type="number" min="0" step="5000" value="0" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
+            <input id="fresh-ewallet" type="number" min="0" step="1" value="0" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
           </div>
           <div>
             <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">Uang Tunai (Rp)</label>
-            <input id="fresh-cash" type="number" min="0" step="5000" value="0" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
+            <input id="fresh-cash" type="number" min="0" step="1" value="0" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
           </div>
         </div>
         <div>
           <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">Batas Pengeluaran Bulanan (Rp)</label>
-          <input id="fresh-budget" type="number" min="0" step="100000" value="3000000" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
+          <input id="fresh-budget" type="number" min="0" step="1" value="3000000" class="studio-input w-full px-3 py-2 text-sm font-mono-num" />
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" data-close-modal="modal-fresh-start" class="tactile-btn btn-ghost px-4 py-2 rounded-xl text-xs font-semibold">Batal</button>
@@ -1329,7 +1329,7 @@
     const SB_CONFIG_KEY = 'kasku_supabase_cfg_v1';
     // Isi Project URL & Anon Key Supabase di sini agar langsung aktif untuk semua user publik:
     const DEFAULT_SUPABASE_URL = 'https://ftfuawrihweprzmjgpgk.supabase.co';
-    const DEFAULT_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ0ZnVhd3JpaHdlcHJ6bWpncGdrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxOTEwMzIsImV4cCI6MjExMzc2NzAzMn0.o0jxZzCtonGukwBf4y_rF-GijfQ8CMpl-lAmmXPpa4E';
+    const DEFAULT_SUPABASE_ANON_KEY = '';
 
     const SUPABASE_SETUP_SQL = `-- Jalankan sekali di Supabase > SQL Editor
 create table if not exists public.kasku_user_data (
@@ -2443,7 +2443,7 @@ create policy "User hanya bisa akses datanya sendiri"
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-bold">${cat}</span>
               <div class="flex items-center gap-1.5">
-                <input type="number" min="0" step="50000" value="${limit || ''}" placeholder="Batas Rp" data-cat-limit="${cat}" class="cat-budget-input studio-input w-28 px-2.5 py-1 text-xs font-mono-num" />
+                <input type="number" min="0" step="1" value="${limit || ''}" placeholder="Batas Rp" data-cat-limit="${cat}" class="cat-budget-input studio-input w-28 px-2.5 py-1 text-xs font-mono-num" />
                 <button data-save-cat="${cat}" class="tactile-btn btn-primary px-2.5 py-1 rounded-lg text-[11px]">Set</button>
               </div>
             </div>
@@ -2918,9 +2918,10 @@ create policy "User hanya bisa akses datanya sendiri"
     function getSupabaseConfig() {
       try {
         const saved = JSON.parse(localStorage.getItem(SB_CONFIG_KEY) || '{}');
+        const cleanSavedKey = saved.key && saved.key !== 'TEMPEL_ANON_KEY_DISINI' ? saved.key : '';
         return {
           url: (saved.url || DEFAULT_SUPABASE_URL || '').trim(),
-          key: (saved.key || DEFAULT_SUPABASE_ANON_KEY || '').trim()
+          key: (cleanSavedKey || DEFAULT_SUPABASE_ANON_KEY || '').trim()
         };
       } catch (e) {
         return { url: DEFAULT_SUPABASE_URL, key: DEFAULT_SUPABASE_ANON_KEY };
