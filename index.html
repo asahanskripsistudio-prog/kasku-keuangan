@@ -1486,7 +1486,7 @@
     const STORAGE_OWNER_KEY = 'kasku_owner_uid_v1';
     const SB_CONFIG_KEY = 'kasku_supabase_cfg_v1';
     const DEFAULT_SUPABASE_URL = 'https://ftfuawrihweprzmjgpgk.supabase.co';
-    const DEFAULT_SUPABASE_ANON_KEY = '';
+    const DEFAULT_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ0ZnVhd3JpaHdlcHJ6bWpncGdrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxOTEwMzIsImV4cCI6MjExMzc2NzAzMn0.o0jxZzCtonGukwBf4y_rF-GijfQ8CMpl-lAmmXPpa4E';
 
     const SUPABASE_SETUP_SQL = `create table if not exists public.kasku_user_data (
   user_id uuid primary key references auth.users(id) on delete cascade,
